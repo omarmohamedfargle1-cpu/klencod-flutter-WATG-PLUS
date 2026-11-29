@@ -1,23 +1,19 @@
 name: watg_plus
-description: WATG+ - WA+ & TG+ in one app
-version: 1.0.0+1
+description: WATG Plus - WhatsApp & Telegram Companion Suite.
 publish_to: 'none'
+version: 1.0.0+1
 
 environment:
-  sdk: ^3.7.0
-  flutter: 3.47.2
+  sdk: '>=3.4.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  permission_handler: ^11.3.1
-  shared_preferences: ^2.3.2
-  socket_io_client: ^3.0.2
+  shared_preferences: ^2.5.3
   http: ^1.2.2
   image_picker: ^1.1.2
   audioplayers: ^6.1.0
-  intl: ^0.19.0
 
 dev_dependencies:
   flutter_test:

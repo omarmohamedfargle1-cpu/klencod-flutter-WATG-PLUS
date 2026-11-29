@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace = "com.watg.myapp"
+    namespace = "com.watgplus.myapp"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -37,7 +37,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.watg.myapp"
+        applicationId = "com.watgplus.myapp"
         minSdk = 24
         targetSdk = 33
         versionCode = flutterVersionCode.toInteger()
