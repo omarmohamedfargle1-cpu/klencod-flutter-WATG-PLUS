@@ -90,7 +90,7 @@ class WatgController extends ChangeNotifier {
   double glassOpacity = 0.22;
   bool autoRotateWallpaper = true;
   int wallpaperIndex = 0;
-  final List<String> customGalleryWallpapers = [];
+  final customGalleryWallpapers = <String>[];
   FontPreset fontPreset = FontPreset.defaultFont;
   AppThemePreset themePreset = AppThemePreset.obsidianNeon;
 
@@ -107,21 +107,21 @@ class WatgController extends ChangeNotifier {
   bool hideReadReceipts = true;
   bool freezeLastSeen = false;
   bool onlyFavoritesFilter = false;
-  final Map<String, bool> favoriteChats = {
+  final favoriteChats = <String, bool>{
     'مجموعة الفريق الأساسي': true,
     'قناة التنبيهات': true,
     'دعم WATG': false,
     'أرشيف الرسائل الخاصة': false,
   };
 
-  final List<VisitorLogItem> visitorLogs = [
+  final visitorLogs = <VisitorLogItem>[
     VisitorLogItem(name: 'أحمد سامي', platform: 'WA', timeAgo: 'منذ 3 دقائق', visitCount: 4),
     VisitorLogItem(name: 'سارة منصور', platform: 'TG', timeAgo: 'منذ 18 دقيقة', visitCount: 2),
     VisitorLogItem(name: 'كريم عادل', platform: 'WA', timeAgo: 'منذ ساعة', visitCount: 6),
   ];
 
   String activeAccountId = 'acc_1';
-  final List<WatgAccount> accounts = [
+  final accounts = <WatgAccount>[
     WatgAccount(
       id: 'acc_1',
       name: 'الحساب الأساسي',
@@ -145,7 +145,7 @@ class WatgController extends ChangeNotifier {
     ),
   ];
 
-  final List<StoryArchiveItem> storiesArchive = [
+  final storiesArchive = <StoryArchiveItem>[
     StoryArchiveItem(
       id: 'st_1',
       sender: 'مروان حسن',
@@ -169,13 +169,13 @@ class WatgController extends ChangeNotifier {
   bool autoPauseOnVoiceNote = true;
   bool isVoiceNoteActive = false;
   int currentTrackIndex = 0;
-    final List> tracks = [
+  final tracks = >[
     {'title': 'نبض الليل الهادئ', 'artist': 'WATG Synth'},
     {'title': 'أفق زجاجي', 'artist': 'Neon Waves'},
     {'title': 'إيقاع التركيز', 'artist': 'Glass Studio'},
   ];
 
-  final List<List<Color>> builtinGradients = [
+  final builtinGradients = <List<Color>>[
     [const Color(0xFF090B10), const Color(0xFF132238), const Color(0xFF0A121E)],
     [const Color(0xFF0C1713), const Color(0xFF13362B), const Color(0xFF08120F)],
     [const Color(0xFF150C21), const Color(0xFF2B1444), const Color(0xFF0D0814)],
@@ -708,14 +708,14 @@ class _FixedHeaderState extends State<FixedHeader> {
     );
   }
 }
-
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final ctrl = WatgScope.of(context);
-    final isSpamHigh = ctrl.spamAlertEnabled && ctrl.currentMessageRate >= ctrl.spamThresholdPerMinute;
+    final isSpamHigh =
+        ctrl.spamAlertEnabled && ctrl.currentMessageRate >= ctrl.spamThresholdPerMinute;
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -763,7 +763,9 @@ class HomeScreen extends StatelessWidget {
                         GlassNeonCard(
                           onTap: () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const PlatformHubScreen(platform: 'WA')),
+                            MaterialPageRoute(
+                              builder: (_) => const PlatformHubScreen(platform: 'WA'),
+                            ),
                           ),
                           child: Row(
                             children: [
@@ -773,10 +775,15 @@ class HomeScreen extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('واتساب (WA)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                                    Text(
+                                      'واتساب (WA)',
+                                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                    ),
                                     SizedBox(height: 2),
-                                    Text('التحويل التلقائي، المفضلة، الزوار، وإخفاء القراءة',
-                                        style: TextStyle(color: Colors.white70, fontSize: 12.5)),
+                                    Text(
+                                      'التحويل التلقائي، المفضلة، الزوار، وإخفاء القراءة',
+                                      style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -788,7 +795,9 @@ class HomeScreen extends StatelessWidget {
                         GlassNeonCard(
                           onTap: () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const PlatformHubScreen(platform: 'TG')),
+                            MaterialPageRoute(
+                              builder: (_) => const PlatformHubScreen(platform: 'TG'),
+                            ),
                           ),
                           child: Row(
                             children: [
@@ -798,10 +807,15 @@ class HomeScreen extends StatelessWidget {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('تيليجرام (TG)', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                                    Text(
+                                      'تيليجرام (TG)',
+                                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                    ),
                                     SizedBox(height: 2),
-                                    Text('ربط Bot Token و Chat ID والتحويل الثنائي المباشر',
-                                        style: TextStyle(color: Colors.white70, fontSize: 12.5)),
+                                    Text(
+                                      'ربط Bot Token و Chat ID والتحويل الثنائي المباشر',
+                                      style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -818,15 +832,20 @@ class HomeScreen extends StatelessWidget {
                           child: const Row(
                             children: [
                               Icon(Icons.settings_outlined, color: Colors.white, size: 28),
-                              SizedBox(width: 14),
+                              const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('الإعدادات', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                                    Text(
+                                      'الإعدادات',
+                                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                    ),
                                     SizedBox(height: 2),
-                                    Text('النيون والبلور، الحسابات، أرشيف الستوريات، البلاغات، والموسيقى',
-                                        style: TextStyle(color: Colors.white70, fontSize: 12.5)),
+                                    Text(
+                                      'النيون والبلور، الحسابات، أرشيف الستوريات، البلاغات، والموسيقى',
+                                      style: TextStyle(color: Colors.white70, fontSize: 12.5),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -840,8 +859,10 @@ class HomeScreen extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Text('معدل الرسائل: ${ctrl.currentMessageRate}/د',
-                                  style: const TextStyle(fontSize: 12.5, color: Colors.white70)),
+                              Text(
+                                'معدل الرسائل: ${ctrl.currentMessageRate}/د',
+                                style: const TextStyle(fontSize: 12.5, color: Colors.white70),
+                              ),
                               ElevatedButton.icon(
                                 onPressed: () => ctrl.simulateIncomingMessage(
                                   platform: 'WA/TG',
@@ -932,8 +953,10 @@ class _PlatformHubScreenState extends State<PlatformHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('التحويل التلقائي ثنائي الاتجاه ($title)',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    Text(
+                      'التحويل التلقائي ثنائي الاتجاه ($title)',
+                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     SwitchListTile(
                       title: Text(isWa ? 'تفعيل تحويل واتساب' : 'تفعيل تحويل تيليجرام'),
                       value: isWa ? ctrl.waAutoForwardEnabled : ctrl.tgAutoForwardEnabled,
@@ -1006,7 +1029,10 @@ class _PlatformHubScreenState extends State<PlatformHubScreen> {
                     ),
                     if (_statusMsg.isNotEmpty) ...[
                       const SizedBox(height: 8),
-                      Text(_statusMsg, style: TextStyle(color: ctrl.primaryAccent, fontSize: 12.5)),
+                      Text(
+                        _statusMsg,
+                        style: TextStyle(color: ctrl.primaryAccent, fontSize: 12.5),
+                      ),
                     ],
                   ],
                 ),
@@ -1016,8 +1042,10 @@ class _PlatformHubScreenState extends State<PlatformHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('الخصوصية، السبام، وفلترة المفضلة',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'الخصوصية، السبام، وفلترة المفضلة',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     SwitchListTile(
                       title: const Text('تجاوز علامة القراءة (إخفاء الصح الأزرق)'),
                       value: ctrl.hideReadReceipts,
@@ -1054,7 +1082,10 @@ class _PlatformHubScreenState extends State<PlatformHubScreen> {
                       },
                     ),
                     const Divider(),
-                    const Text('قائمة المحادثات والمفضلة:', style: TextStyle(fontWeight: FontWeight.bold)),
+                    const Text(
+                      'قائمة المحادثات والمفضلة:',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
                     ...ctrl.favoriteChats.entries
                         .where((e) => !ctrl.onlyFavoritesFilter || e.value)
                         .map(
@@ -1075,8 +1106,10 @@ class _PlatformHubScreenState extends State<PlatformHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('سجل زوار البروفايل',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'سجل زوار البروفايل',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     const SizedBox(height: 8),
                     ...ctrl.visitorLogs.map(
                       (v) => ListTile(
@@ -1166,8 +1199,10 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('المظهر، النيون، البلور، الخلفيات والخطوط',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'المظهر، النيون، البلور، الخلفيات والخطوط',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: _titleCtrl,
@@ -1221,7 +1256,8 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                         ),
                         OutlinedButton.icon(
                           onPressed: () {
-                            final total = ctrl.builtinGradients.length + ctrl.customGalleryWallpapers.length;
+                            final total =
+                                ctrl.builtinGradients.length + ctrl.customGalleryWallpapers.length;
                             if (total > 0) {
                               ctrl.wallpaperIndex = (ctrl.wallpaperIndex + 1) % total;
                               setState(() {});
@@ -1237,9 +1273,18 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                       value: ctrl.themePreset,
                       decoration: const InputDecoration(labelText: 'الثيم'),
                       items: const [
-                        DropdownMenuItem(value: AppThemePreset.obsidianNeon, child: Text('Obsidian Neon')),
-                        DropdownMenuItem(value: AppThemePreset.emeraldGlass, child: Text('Emerald Glass')),
-                        DropdownMenuItem(value: AppThemePreset.royalViolet, child: Text('Royal Violet')),
+                        DropdownMenuItem(
+                          value: AppThemePreset.obsidianNeon,
+                          child: Text('Obsidian Neon'),
+                        ),
+                        DropdownMenuItem(
+                          value: AppThemePreset.emeraldGlass,
+                          child: Text('Emerald Glass'),
+                        ),
+                        DropdownMenuItem(
+                          value: AppThemePreset.royalViolet,
+                          child: Text('Royal Violet'),
+                        ),
                       ],
                       onChanged: (v) {
                         if (v != null) {
@@ -1254,9 +1299,18 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                       value: ctrl.fontPreset,
                       decoration: const InputDecoration(labelText: 'نوع الخط'),
                       items: const [
-                        DropdownMenuItem(value: FontPreset.defaultFont, child: Text('افتراضي النظام')),
-                        DropdownMenuItem(value: FontPreset.iphoneStyle, child: Text('نمط خط iPhone')),
-                        DropdownMenuItem(value: FontPreset.samsungStyle, child: Text('نمط خط Samsung')),
+                        DropdownMenuItem(
+                          value: FontPreset.defaultFont,
+                          child: Text('افتراضي النظام'),
+                        ),
+                        DropdownMenuItem(
+                          value: FontPreset.iphoneStyle,
+                          child: Text('نمط خط iPhone'),
+                        ),
+                        DropdownMenuItem(
+                          value: FontPreset.samsungStyle,
+                          child: Text('نمط خط Samsung'),
+                        ),
                       ],
                       onChanged: (v) {
                         if (v != null) {
@@ -1274,8 +1328,10 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('مبدّل الحسابات المتعددة',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'مبدّل الحسابات المتعددة',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     const SizedBox(height: 6),
                     ...ctrl.accounts.map(
                       (acc) => RadioListTile<String>(
@@ -1300,8 +1356,10 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('مشغّل الموسيقى والإيقاف التلقائي للبصمات',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'مشغّل الموسيقى والإيقاف التلقائي للبصمات',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(
@@ -1358,8 +1416,10 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text('أرشيف ستوريات الوسائط',
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                        const Text(
+                          'أرشيف ستوريات الوسائط',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
                         TextButton.icon(
                           onPressed: () {
                             ctrl.addArchivedStory(
@@ -1391,8 +1451,10 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('مولّد تقارير البلاغات والأعطال',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                    const Text(
+                      'مولّد تقارير البلاغات والأعطال',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                    ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: _bugDescCtrl,
@@ -1432,7 +1494,10 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                           color: Colors.black54,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Text(_generatedReport, style: const TextStyle(fontSize: 12)),
+                        child: Text(
+                          _generatedReport,
+                          style: const TextStyle(fontSize: 12),
+                        ),
                       ),
                     ],
                   ],
@@ -1445,4 +1510,3 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
     );
   }
 }
-      
