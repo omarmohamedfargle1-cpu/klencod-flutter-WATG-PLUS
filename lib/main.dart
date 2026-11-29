@@ -169,7 +169,7 @@ class WatgController extends ChangeNotifier {
   bool autoPauseOnVoiceNote = true;
   bool isVoiceNoteActive = false;
   int currentTrackIndex = 0;
-  final List> tracks = [
+    final List> tracks = [
     {'title': 'نبض الليل الهادئ', 'artist': 'WATG Synth'},
     {'title': 'أفق زجاجي', 'artist': 'Neon Waves'},
     {'title': 'إيقاع التركيز', 'artist': 'Glass Studio'},
